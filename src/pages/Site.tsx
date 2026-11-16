@@ -46,6 +46,8 @@ const assets = {
   kendraScottFixtureOne: "/media/kendra-scott-fixture-one_8bc14b2a.webp",
   kendraScottFixtureTwo: "/media/kendra-scott-fixture-two_0f8ea988.webp",
   retailFixturesHero: "/media/kendra-scott-retail-fixtures-hero-wide_f74192aa.webp",
+  retailVerticalCasework: "/media/retail-illuminated-vertical-casework_3e77cbc2.webp",
+  retailCaseworkMezzanine: "/media/retail-casework-mezzanine_7e730398.webp",
   commercialEnvironmentOne: "/media/commercial-environments-01_99918991.jpg",
   commercialEnvironmentTwo: "/media/commercial-environments-02_2efefda5.webp",
   commercialEnvironmentThree: "/media/commercial-environments-03_8461ac5e.webp",
@@ -188,9 +190,11 @@ const galleryProjects: GalleryProject[] = [
   },
   {
     title: "Retail Fixtures",
-    cover: assets.retailFixturesHero,
-    alt: "Kendra Scott retail fixture with custom dark wood display cabinetry and integrated glass shelving.",
+    cover: assets.retailVerticalCasework,
+    alt: "Double-height wood retail casework with illuminated display shelving and integrated lower cabinetry.",
     images: [
+      { src: assets.retailVerticalCasework, alt: "Double-height wood retail casework with illuminated display shelving and integrated lower cabinetry.", label: "Retail Fixtures", shape: "gallery-item--wide" },
+      { src: assets.retailCaseworkMezzanine, alt: "Wood retail display shelving along a mezzanine with paneled walls, a fireplace surround, and detailed stair railings.", label: "Retail Fixtures", shape: "" },
       { src: assets.retailFixtureOne, alt: "CKC custom retail fixture with curved wood detail.", label: "Retail Fixtures", shape: "gallery-item--wide" },
       { src: assets.retailFixtureTwo, alt: "CKC commercial retail fixture with rounded wood paneling.", label: "Retail Fixtures", shape: "" },
       { src: assets.retailFixtureThree, alt: "CKC retail counter with curved millwork.", label: "Retail Fixtures", shape: "gallery-item--wide" },
@@ -199,6 +203,7 @@ const galleryProjects: GalleryProject[] = [
       { src: assets.kendraScottHatBar, alt: "Kendra Scott retail fixture with stained wood shelving and display cabinetry.", label: "Kendra Scott", shape: "gallery-item--wide" },
       { src: assets.kendraScottFixtureOne, alt: "Kendra Scott retail fixture in progress with custom stained wood cabinetry and display shelving.", label: "Kendra Scott", shape: "" },
       { src: assets.kendraScottFixtureTwo, alt: "Kendra Scott stained wood retail display fixture with integrated glass shelving.", label: "Kendra Scott", shape: "gallery-item--wide" },
+      { src: assets.retailFixturesHero, alt: "Kendra Scott retail fixture with custom dark wood display cabinetry and integrated glass shelving.", label: "Kendra Scott", shape: "gallery-item--wide" },
     ],
   },
   {
