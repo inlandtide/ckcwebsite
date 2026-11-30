@@ -8,6 +8,17 @@ type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
+export function trackProjectInquiry(formLocation: string) {
+  try {
+    (window as AnalyticsWindow).gtag?.("event", "generate_lead", {
+      send_to: MEASUREMENT_ID,
+      form_location: formLocation,
+    });
+  } catch {
+    // A blocked or unavailable analytics tag must never affect a delivered inquiry.
+  }
+}
+
 export default function Analytics() {
   useEffect(() => {
     // Keep local development and deployment previews out of the live property.

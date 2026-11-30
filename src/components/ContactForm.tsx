@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
+import { trackProjectInquiry } from "./Analytics";
 import "./ContactForm.css";
 
 type ContactFormProps = {
@@ -120,6 +121,7 @@ export default function ContactForm({ variant = "light", formLocation = "website
       form.reset();
       delivery.current = null;
       setState("success");
+      if (!field("website")) trackProjectInquiry(formLocation);
     } catch (failure) {
       setError(failure instanceof Error && failure.name === "Error" ? failure.message : "We couldn’t confirm your request. Please check your connection and try again, or call 314-383-8222.");
       setState("error");
