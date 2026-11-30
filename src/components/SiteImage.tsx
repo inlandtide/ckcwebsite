@@ -1,8 +1,9 @@
 import type { ImgHTMLAttributes } from "react";
+import { preload } from "react-dom";
 import manifest from "../lib/generated-images.json";
 import dimensionManifest from "../lib/generated-image-dimensions.json";
 
-type Photo = { width: number; height: number; variants: { src: string; width: number; bytes: number }[] };
+type Photo = { width: number; height: number; variants: { src: string; width: number; bytes: number }[]; avifSrcSet?: string };
 type Dimensions = { width: number; height: number };
 const photos: Record<string, Photo> = manifest;
 const dimensions: Record<string, Dimensions> = dimensionManifest;
@@ -22,7 +23,12 @@ export default function SiteImage({ src, alt, sizes = "(max-width: 1050px) 100vw
   // the viewport; retain the supplied sizes for older browsers. Eager heroes
   // keep explicit sizes so their high-priority preload matches the image.
   const imageSizes = imageLoading === "lazy" ? `auto, ${sizes}` : sizes;
-  return <img {...props} src={fallback.src} alt={alt} width={photo.width} height={photo.height}
+  const image = <img {...props} src={fallback.src} alt={alt} width={photo.width} height={photo.height}
     srcSet={photo.variants.map((variant) => `${variant.src} ${variant.width}w`).join(", ")}
     sizes={imageSizes} loading={imageLoading} />;
+  if (!photo.avifSrcSet) return image;
+  if (props.fetchPriority === "high") {
+    preload(photo.avifSrcSet.split(" ")[0], { as: "image", type: "image/avif", imageSrcSet: photo.avifSrcSet, imageSizes, fetchPriority: "high" });
+  }
+  return <picture style={{ display: "contents" }}><source type="image/avif" srcSet={photo.avifSrcSet} sizes={imageSizes} />{image}</picture>;
 }

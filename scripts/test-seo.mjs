@@ -89,7 +89,12 @@ test("homepage prioritizes the hero and defers gallery downloads; fonts are disc
   assert.match(hero, /fetchPriority="high"/);
   assert.ok(!hero.includes('loading="lazy"'));
   assert.match(hero, /sizes="100vw"/);
-  assert.match(html, /rel="preload" as="image" imageSrcSet="\/media\/responsive\/ckc-home-hero/);
+  const head = html.slice(0, html.indexOf("</head>"));
+  const hint = head.match(/<link\b(?=[^>]*type="image\/avif")[^>]+>/i)?.[0];
+  const source = html.match(/<source\b[^>]*srcSet="([^"]+\.avif [0-9]+w)"[^>]*>/i);
+  assert.ok(hint && source && hint.includes(source[1]), "Preload the same AVIF candidates that the hero displays");
+  assert.ok(head.indexOf(hint) < head.indexOf('as="font"'));
+  assert.ok(head.includes("<style>") && !head.includes('rel="stylesheet"'));
   for (const image of images.filter((image) => !image.includes('alt="CKC Woodworks"') && image !== hero)) {
     assert.match(image, /loading="lazy"/);
   }

@@ -7,6 +7,7 @@ import sharp from "sharp";
 // Only the site's photo assets qualify; logos and certification marks stay intact.
 const source = await readFile("src/pages/Site.tsx", "utf8");
 const assets = source.match(/const assets = \{([\s\S]*?)\n\};/)[1];
+const homeHero = assets.match(/homeHero: "([^"]+)"/)[1];
 const photos = [...new Set([...assets.matchAll(/\s+(\w+): "(\/media\/[^"\n]+\.(?:jpg|jpeg|png|webp))"/g)]
   .filter(([, key]) => !/logo|certification/i.test(key)).map(([, , path]) => path))];
 const directory = "public/media/responsive";
@@ -42,6 +43,20 @@ for (const path of photos) {
     variants.push({ src: `/media/responsive/${file}`, width, bytes: size });
   }
   manifest[path] = { width: originalWidth, height: originalHeight, variants };
+  if (path === homeHero) {
+    const avifHash = createHash("sha256").update(bytes).update("avif-q55-v1").digest("hex").slice(0, 10);
+    const candidates = [];
+    for (const width of widths) {
+      const file = `${name}-${avifHash}-${width}.avif`;
+      try { await stat(`${directory}/${file}`); }
+      catch (error) {
+        if (error.code !== "ENOENT") throw error;
+        await sharp(bytes).rotate().resize({ width }).avif({ quality: 55, effort: 5 }).toFile(`${directory}/${file}`);
+      }
+      candidates.push(`/media/responsive/${file} ${width}w`);
+    }
+    manifest[path].avifSrcSet = candidates.join(", ");
+  }
 }
 await writeFile("src/lib/generated-images.json", JSON.stringify(manifest));
 await writeFile("src/lib/generated-image-dimensions.json", JSON.stringify(dimensions));

@@ -14,9 +14,25 @@ try {
   }
 
   for (const path of [...seoPages.map((page) => page.path), "/404"]) {
-    const html = template
+    let markup = render(path);
+    let pageTemplate = template;
+    if (path === "/") {
+      // Discover the responsive hero before fonts and scripts. Keep React's
+      // format and size hints intact so the preload and picture use one request.
+      const heroHint = markup.match(/<link\b(?=[^>]*\bas="image")(?=[^>]*\bfetchPriority="high")[^>]*>/i)?.[0];
+      if (!heroHint) throw new Error("Missing homepage hero preload");
+      markup = markup.replace(heroHint, "");
+      pageTemplate = pageTemplate.replace(/(<meta name="viewport"[^>]*>)/, (_, viewport) => viewport + "\n    " + heroHint);
+      // The homepage can paint from its first response. Other entry pages
+      // continue to share the cacheable stylesheet built by Vite.
+      const stylesheet = pageTemplate.match(/<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/);
+      if (!stylesheet) throw new Error("Missing built homepage stylesheet");
+      const css = await readFile(resolve("dist", stylesheet[1].slice(1)), "utf8");
+      pageTemplate = pageTemplate.replace(stylesheet[0], () => `<style>${css}</style>`);
+    }
+    const html = pageTemplate
       .replace(seoMarker, () => renderSeoHead(path))
-      .replace('<div id="root"></div>', () => `<div id="root">${render(path)}</div>`);
+      .replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
     const destination = resolve("dist", path === "/" ? "index.html" : `${path.slice(1)}.html`);
     await mkdir(dirname(destination), { recursive: true });
     await writeFile(destination, html);
