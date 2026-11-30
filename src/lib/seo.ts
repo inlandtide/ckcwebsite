@@ -67,10 +67,10 @@ export const seoPages: PageMetadata[] = [
   },
   {
     path: "/services/custom-cabinetry-casework",
-    lastModified: "2026-10-19",
+    lastModified: "2026-11-30",
     name: "Custom cabinetry & casework",
-    title: "Commercial Cabinetry & Casework in St. Louis | CKC Woodworks",
-    description: "Custom commercial cabinetry, built-ins, workstations, and storage built around the needs of your project by CKC Woodworks in St. Louis.",
+    title: "Commercial Casework & Custom Cabinetry in St. Louis | CKC Woodworks",
+    description: "CKC Woodworks fabricates commercial casework in St. Louis, from custom cabinets and built-ins to workstations and storage. Discuss your project with our team.",
     service: "Cabinetry, built-ins, workstations, and storage built around the realities of the project.",
     image: "cabinetry",
   },
@@ -129,7 +129,7 @@ export const seoPages: PageMetadata[] = [
   },
   {
     path: "/gallery",
-    lastModified: "2026-10-19",
+    lastModified: "2026-11-24",
     name: "Project gallery",
     title: "Millwork & Cabinetry Project Gallery | CKC Woodworks",
     description: "View selected CKC Woodworks projects: healthcare, retail fixtures, education, architectural woodwork, custom cabinetry, casework, and shop fabrication.",
