@@ -32,7 +32,7 @@ export default function CareersContent({ shopImage }: { shopImage: ReactNode }) 
       <section id="plant-foreman" className="careers-role section-shell" aria-labelledby="plant-foreman-heading">
         <div className="careers-role__body">
           <p className="eyebrow">Featured opportunity</p>
-          <h2 id="plant-foreman-heading">Lead daily<br /><em>production.</em></h2>
+          <h2 id="plant-foreman-heading">Plant<br /><em>Foreman</em></h2>
           <p className="careers-role__intro">Since 1978, CKC has built commercial millwork, custom cabinetry, casework, and architectural woodwork. As Plant Foreman, you’ll lead our cabinet makers and shop personnel, oversee the facility and equipment, and keep every job built to standard and on schedule.</p>
 
           <section className="careers-role__section" aria-labelledby="foreman-responsibilities">

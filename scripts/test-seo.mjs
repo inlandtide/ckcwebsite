@@ -198,6 +198,7 @@ test("Careers prioritizes Plant Foreman with sourced requirements and email appl
   assert.match(hero, /mailto:info@ckcwoodworks\.com\?subject=Plant%20Foreman/);
   assert.match(hero, /href="#plant-foreman"/);
   assert.match(html, /id="plant-foreman"/);
+  assert.match(html, /<h2 id="plant-foreman-heading">Plant<br\/><em>Foreman<\/em><\/h2>/);
   assert.match(html, /Five or more years/);
   assert.match(html, /at least two years leading a shop crew/);
   assert.match(html, /Occasional Friday shifts are scheduled when project deadlines require them/);
