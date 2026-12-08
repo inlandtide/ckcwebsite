@@ -41,7 +41,7 @@ export const seoPages: PageMetadata[] = [
   },
   {
     path: "/about",
-    lastModified: "2026-10-19",
+    lastModified: "2026-12-08",
     name: "About CKC",
     title: "About Our St. Louis Commercial Woodshop | CKC Woodworks",
     description: "Meet CKC Woodworks, a St. Louis commercial woodshop bringing more than four decades of experience to architectural millwork, cabinetry, and custom fabrication.",
@@ -137,10 +137,10 @@ export const seoPages: PageMetadata[] = [
   },
   {
     path: "/careers",
-    lastModified: "2026-10-19",
+    lastModified: "2026-12-08",
     name: "Careers",
-    title: "Cabinet Maker & Woodshop Careers | CKC Woodworks St. Louis",
-    description: "Explore the Bench Hand / Cabinet Maker opportunity at CKC Woodworks, a St. Louis shop producing custom commercial cabinetry, casework, and millwork.",
+    title: "Plant Foreman Opening & Woodshop Careers | CKC Woodworks",
+    description: "CKC Woodworks is hiring a Plant Foreman in St. Louis. Lead shop production with a four-day schedule. View responsibilities, qualifications, and how to apply.",
     image: "production",
   },
   {

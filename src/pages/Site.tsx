@@ -1,3 +1,4 @@
+import CareersContent from "../components/CareersContent";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import ContactForm from "../components/ContactForm";
@@ -653,7 +654,7 @@ export function AboutPage() {
 
       <section className="careers-panel section-shell" aria-labelledby="careers-title">
         <div><Eyebrow>Careers</Eyebrow><h2 id="careers-title">Build your<br /><em>career with CKC.</em></h2></div>
-        <Link href="/careers" className="careers-opening careers-opening--link"><div><span>Current opening</span><h3>Bench Hand /<br />Cabinet Maker</h3><p>Join an experienced team producing custom commercial cabinetry, casework, and architectural woodwork in St. Louis.</p></div><span className="careers-opening__email">View opening <ArrowUpRight aria-hidden="true" /></span></Link>
+        <Link href="/careers" className="careers-opening careers-opening--link"><div><span>Now hiring · Featured opening</span><h3>Plant Foreman</h3><p>Lead daily production, our shop crew, and equipment operations in St. Louis. Full-time, Monday–Thursday, four 10-hour shifts.</p></div><span className="careers-opening__email">View opening <ArrowUpRight aria-hidden="true" /></span></Link>
       </section>
       <SectionRule />
 
@@ -695,16 +696,7 @@ export function AboutPage() {
 export function CareersPage() {
   return (
     <Layout>
-      <section className="page-hero page-hero--careers">
-        <div className="page-hero__copy"><Eyebrow>Careers at CKC</Eyebrow><h1>Build work<br />that <em>stands up.</em></h1><p>Join a St. Louis commercial woodshop where quality, experience, and a well-made piece still matter.</p></div>
-        <figure className="page-hero__image"><SiteImage loading="eager" fetchPriority="high" src={assets.shopProduction} alt="Custom commercial millwork and casework in production at CKC Woodworks." /><figcaption>Inside the CKC shop / St. Louis</figcaption></figure>
-      </section>
-      <SectionRule />
-
-      <section className="careers-listing section-shell" aria-labelledby="current-opening-title">
-        <div className="careers-listing__heading"><Eyebrow>Current opportunity</Eyebrow><h2 id="current-opening-title">Bench Hand /<br /><em>Cabinet Maker</em></h2></div>
-        <article className="careers-listing__opening"><p>CKC is looking for a bench hand / cabinet maker to help produce custom commercial cabinetry, casework, and architectural woodwork in our St. Louis shop.</p><div className="careers-listing__details"><div><span>Role</span><strong>Shop-based fabrication</strong></div><div><span>Contact</span><a href="mailto:info@ckcwoodworks.com?subject=Bench%20Hand%20Cabinet%20Maker%20Inquiry">info@ckcwoodworks.com <ArrowUpRight aria-hidden="true" /></a></div></div></article>
-      </section>
+      <CareersContent shopImage={<SiteImage loading="eager" fetchPriority="high" sizes="(max-width: 960px) 100vw, 50vw" src={assets.shopProduction} alt="Custom commercial millwork and casework in production at CKC Woodworks." />} />
     </Layout>
   );
 }

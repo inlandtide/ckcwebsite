@@ -188,3 +188,24 @@ test("AI directory links resolve to canonical pages and sitemap dates match trac
     assert.ok((await readPage(page.path)).includes(`rel="describedby" href="${SITE_ORIGIN}/llms.txt"`));
   }
 });
+
+test("Careers prioritizes Plant Foreman with sourced requirements and email applications", async () => {
+  const html = await readPage("/careers");
+  const hero = html.match(/<section class="page-hero page-hero--careers careers-feature">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero, "The featured Careers hero must exist");
+  assert.match(hero, /Now hiring/);
+  assert.match(hero, /<h1>Plant<br\/><em>Foreman\.<\/em><\/h1>/);
+  assert.match(hero, /mailto:info@ckcwoodworks\.com\?subject=Plant%20Foreman/);
+  assert.match(hero, /href="#plant-foreman"/);
+  assert.match(html, /id="plant-foreman"/);
+  assert.match(html, /Five or more years/);
+  assert.match(html, /at least two years leading a shop crew/);
+  assert.match(html, /Occasional Friday shifts are scheduled when project deadlines require them/);
+  assert.match(html, /1750 Salzman Ave/);
+  assert.match(html, /Four 10-hour shifts/);
+  assert.ok(html.indexOf('id="plant-foreman"') < html.indexOf("Bench Hand / Cabinet Maker"));
+  const visibleMain = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+  assert.ok(visibleMain && !visibleMain.includes("314-383-8222"), "The visible phone number stays on the Contact page only");
+  assert.match(meta(html, "description"), /hiring a Plant Foreman/);
+  assert.match(await readPage("/about"), /Now hiring · Featured opening/);
+});

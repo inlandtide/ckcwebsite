@@ -250,6 +250,91 @@ h1 em, h2 em { color: var(--copper); font-style: italic; font-weight: 500; }
 .careers-listing__details a { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; transition: color 180ms ease; }
 .careers-listing__details a:hover { color: var(--copper); }
 .careers-listing__details svg { width: .95rem; height: .95rem; }
+/* Featured Plant Foreman opening — scoped to the Careers page. */
+.careers-role__body > .eyebrow, .careers-workweek .eyebrow, .careers-other .eyebrow { color: var(--olive); }
+.careers-feature { min-height: clamp(610px, 74vh, 780px); }
+.careers-feature .page-hero__copy { gap: 1.6rem; padding-block: clamp(3.5rem, 6vw, 6rem); }
+.careers-feature h1 { font-size: clamp(5rem, 8vw, 8rem); line-height: .86; }
+.careers-hiring-label { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; margin: 0; color: var(--olive); font-size: .875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.careers-hiring-label span { padding: .55rem .7rem; background: var(--olive); color: var(--bone-light); letter-spacing: .1em; }
+.careers-feature__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.5rem; margin-top: .3rem; }
+.careers-feature__actions .text-link { letter-spacing: .07em; }
+.careers-feature__actions .text-link::after { display: none; }
+.careers-role-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 2rem clamp(1.25rem, 7vw, 8rem); background: var(--olive); color: var(--bone-light); }
+.careers-role-facts > div { padding-left: 1.5rem; border-left: 1px solid color-mix(in srgb, var(--bone) 35%, transparent); }
+.careers-role-facts dt { margin-bottom: .7rem; color: var(--bone); font-size: .875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.careers-role-facts dd { margin: 0; font-size: 1.25rem; line-height: 1.35; }
+.careers-role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, .48fr); align-items: start; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3.5rem, 7vw, 7rem); background: var(--bone-light); scroll-margin-top: 8rem; }
+.careers-role__body > h2, .careers-workweek h2 { margin: 1.25rem 0 1.75rem; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(3.5rem, 5.5vw, 6rem); font-weight: 600; letter-spacing: -.055em; line-height: .9; }
+.careers-role__intro { max-width: 43rem; margin: 0; color: var(--olive); font-size: 1.25rem; line-height: 1.65; }
+.careers-role__section { margin-top: 2.75rem; padding-top: 1.65rem; border-top: 1px solid var(--copper); }
+.careers-role__section h3, .careers-other h2 { margin: 0 0 1.5rem; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2rem, 2.8vw, 3rem); font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+.careers-duty + .careers-duty { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.careers-duty h4 { margin: 0 0 .85rem; color: var(--olive); font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
+.careers-duty p, .careers-duty li, .careers-qualifications li { color: var(--muted); font-size: 1.12rem; line-height: 1.6; }
+.careers-duty p { margin: 0; }
+.careers-duty ul, .careers-qualifications { display: grid; gap: .8rem; margin: 0; padding-left: 1.2rem; list-style: disc; }
+.careers-duty li::marker, .careers-qualifications li::marker { color: var(--copper); }
+.careers-apply { position: sticky; top: 8rem; display: grid; gap: 1.35rem; padding: clamp(1.5rem, 2.5vw, 2.4rem); border-top: 5px solid var(--copper); background: var(--olive); color: var(--bone-light); }
+.careers-apply .eyebrow { color: var(--bone); }
+.careers-apply h2 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.7rem, 3.5vw, 4rem); font-weight: 600; letter-spacing: -.055em; line-height: .92; }
+.careers-apply h2 em { color: var(--bone); }
+.careers-apply > p:not(.eyebrow) { margin: 0; font-size: 1.08rem; line-height: 1.6; }
+.careers-apply__subject { display: grid; gap: .4rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--bone) 35%, transparent); }
+.careers-apply__subject span { color: var(--bone); font-size: .875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.careers-apply__subject strong { font-size: 1.15rem; }
+.careers-apply .button { width: 100%; }
+.careers-apply__email { font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .25rem; }
+.careers-apply address { padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--bone) 35%, transparent); color: var(--bone); font-size: 1rem; font-style: normal; line-height: 1.6; }
+.careers-apply__contact { display: inline-flex; align-items: center; gap: .5rem; color: var(--bone); font-size: .875rem; line-height: 1.5; }
+.careers-apply__contact svg { width: 1rem; flex-shrink: 0; }
+.careers-apply a:not(.button):hover { color: #fff; }
+.careers-workweek { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(2rem, 7vw, 7rem); background: var(--bone); padding-block: clamp(3rem, 6vw, 6rem); }
+.careers-workweek h2 { margin-bottom: 0; }
+.careers-workweek__details { border-top: 1px solid var(--copper); }
+.careers-workweek__details article { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.careers-workweek__details h3, .careers-other h3 { margin: 0 0 .65rem; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.85rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.careers-workweek__details p, .careers-other p:not(.eyebrow) { margin: 0; color: var(--muted); font-size: 1.12rem; line-height: 1.6; }
+.careers-other { display: grid; grid-template-columns: .75fr 1.25fr; align-items: start; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3rem, 5vw, 5rem); background: var(--bone-light); }
+.careers-other h2 { margin: 1rem 0 0; }
+.careers-other article { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.careers-other .text-link { margin-top: 1.5rem; letter-spacing: .07em; }
+.careers-feature a:focus-visible, .careers-role a:focus-visible, .careers-other a:focus-visible { outline: 2px solid var(--copper); outline-offset: 5px; }
+.careers-apply a:focus-visible { outline-color: var(--bone-light); }
+@media (max-width: 960px) {
+  .careers-feature { min-height: auto; }
+  .careers-feature .page-hero__image { min-height: 22rem; max-height: 32rem; }
+  .careers-role-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .careers-role { grid-template-columns: minmax(0, 1fr) minmax(16rem, .65fr); gap: 2rem; }
+  .careers-workweek, .careers-other { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 760px) {
+  .careers-role { grid-template-columns: 1fr; }
+  .careers-apply { position: static; }
+}
+@media (max-width: 640px) {
+  .careers-feature .page-hero__copy { gap: 1.35rem; padding: 2.5rem 1rem; }
+  .careers-feature h1 { font-size: clamp(3.3rem, 15vw, 4.5rem); line-height: .9; }
+  .careers-feature .page-hero__copy > p:not(.careers-hiring-label) { font-size: 1.12rem; }
+  .careers-feature__actions { align-items: flex-start; flex-direction: column; gap: 1.2rem; }
+  .careers-feature .page-hero__image { min-height: 15rem; height: 15rem; }
+  .careers-role-facts { gap: 1.4rem .8rem; padding: 1.7rem 1rem; }
+  .careers-role-facts > div { padding-left: .7rem; }
+  .careers-role-facts dd { font-size: 1.05rem; }
+  .careers-role { padding-block: 2.75rem; scroll-margin-top: 5rem; }
+  .careers-role__body > h2, .careers-workweek h2 { font-size: clamp(3rem, 13vw, 4rem); }
+  .careers-role__intro { font-size: 1.15rem; }
+  .careers-role__section { margin-top: 2rem; }
+  .careers-role__section h3 { font-size: 2rem; }
+  .careers-apply { padding: 1.5rem; }
+  .careers-workweek, .careers-other { padding-block: 2.75rem; }
+  .careers-other .text-link::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .careers-feature a, .careers-role a, .careers-other a { transition: none; }
+  html:has(.careers-feature) { scroll-behavior: auto; }
+}
+
 .relationship-panel { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(3rem, 10vw, 11rem); align-items: start; background: var(--olive); color: var(--bone); }
 .relationship-panel h2 { margin-top: 1.35rem; }
 .relationship-panel__content { display: grid; gap: clamp(2.25rem, 5vw, 4.25rem); }
