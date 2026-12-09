@@ -40,6 +40,7 @@ const assets = {
   retailFixtureThree: "/media/project-p-105926_873b0560.jpg",
   retailFixtureShop: "/media/ckc-retail-fixture-shop_6979d202.webp",
   shopProduction: "/media/ckc-shop-production_0345d4ba.webp",
+  careersHero: "/media/ckc-careers-shop-overview_302efb1c.webp",
   shopOverview: "/media/ckc-shop-overview_7745b818.webp",
   shopCnc: "/media/ckc-shop-cnc_55063989.jpg",
   retailFixtureComposite: "/media/ckc-retail-fixtures-composite_98c40586.png",
@@ -696,7 +697,7 @@ export function AboutPage() {
 export function CareersPage() {
   return (
     <Layout>
-      <CareersContent shopImage={<SiteImage loading="eager" fetchPriority="high" sizes="(max-width: 960px) 100vw, 50vw" src={assets.shopProduction} alt="Custom commercial millwork and casework in production at CKC Woodworks." />} />
+      <CareersContent shopImage={<SiteImage loading="eager" fetchPriority="high" sizes="(max-width: 960px) 100vw, 50vw" src={assets.careersHero} alt="Elevated view of the CKC Woodworks production floor and shop team in St. Louis." />} />
     </Layout>
   );
 }
