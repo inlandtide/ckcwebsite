@@ -307,6 +307,7 @@ export function renderSeoHead(location: string) {
   return [
     `<title data-seo>${escapeAttribute(page.title)}</title>`,
     meta("description", page.description),
+    ...(page.path === "/" ? [meta("business-profile-verification", "x2hiTtoSfFGn4Ftu4kiGKcaAFgnD8_UjRDvXaovAPRc")] : []),
     meta("robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"),
     `<link data-seo rel="canonical" href="${url}" />`,
     `<link data-seo rel="describedby" href="${SITE_ORIGIN}/llms.txt" type="text/plain" />`,
