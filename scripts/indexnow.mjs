@@ -102,7 +102,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     assert(env.GITHUB_EVENT_NAME === "push" && env.GITHUB_REF === "refs/heads/main");
     assert(/^[a-f0-9]{40}$/.test(env.PREVIOUS_SHA || ""), "Missing pre-push commit");
     const before = execFileSync("git", ["show", env.PREVIOUS_SHA + ":" + dateFile], { encoding: "utf8" });
-    await notify(changed(dates(before), current), current, true, get, fetch, 15);
+    // Vercel regenerates the responsive portfolio images on a cold build.
+    // Allow up to seven minutes for the new sitemap to reach the public domain.
+    await notify(changed(dates(before), current), current, true, get, fetch, 42);
   } else {
     const send = args[0] === "--send";
     if (send) {
