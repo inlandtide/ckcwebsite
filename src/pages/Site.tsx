@@ -242,7 +242,7 @@ const galleryProjects: GalleryProject[] = [
     ],
   },];
 
-const galleryImages: GalleryImage[] = galleryProjects.flatMap((project) => project.images);
+export const galleryImages: GalleryImage[] = galleryProjects.flatMap((project) => project.images);
 
 type ServiceDefinition = {
   slug: string;

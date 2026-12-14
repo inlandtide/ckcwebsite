@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ckcwoodworks.com/</loc><lastmod>2026-10-19</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://ckcwoodworks.com/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://ckcwoodworks.com/about</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://ckcwoodworks.com/services</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://ckcwoodworks.com/services/architectural-millwork</loc><lastmod>2026-10-19</lastmod></url>
@@ -11,7 +11,48 @@
   <url><loc>https://ckcwoodworks.com/services/custom-finishes-veneer</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://ckcwoodworks.com/services/shop-drawings-design-assist</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://ckcwoodworks.com/portfolio</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://ckcwoodworks.com/gallery</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://ckcwoodworks.com/gallery</loc><lastmod>2026-11-24</lastmod>
+    <image:image><image:loc>https://ckcwoodworks.com/media/micds-commons-people-removed_7b3a9bf7.png</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/img-1863_8e9a1548.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/img-1912_c7d20516.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/img-1864_a9977b58.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/img-1870_2e2a4583.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/img-1871_26c75e5e.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/img-1911_ff0eed24.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/healthcare-corridor-floor-cropped_12e55cff.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/healthcare-03_ac77825c.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/healthcare-01_f4299d21.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/st-louis-childrens-aquarium-01_ec89b304.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/st-louis-childrens-aquarium-02_514fdafb.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/st-louis-childrens-aquarium-03_0ab769ca.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/healthcare-reception-01_6123ae47.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/healthcare-reception-02_aa8ea161.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/project-p-105903_83ff2435.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/project-p-105912_9318c820.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/project-p-105926_873b0560.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/ckc-retail-fixture-shop_6979d202.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/ckc-retail-fixtures-composite_98c40586.png</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/kendra-scott-hat-back-bar_16dab244.png</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/kendra-scott-fixture-one_8bc14b2a.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/kendra-scott-fixture-two_0f8ea988.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/commercial-environments-01_99918991.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/commercial-environments-02_2efefda5.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/commercial-environments-03_8461ac5e.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/commercial-environments-04_153d8ec2.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/commercial-environments-05_8684bea2.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/energizer-interior-01_86e380b2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/energizer-interior-03_cfc294dd.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/energizer-interior-04_4c2dc819.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/cabinetry-casework-gray-cabinets_b60518da.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/cabinetry-casework-02_9709c7f4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/cabinetry-casework-lobby-display_5907a875.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/enterprise-center-suite-01_b0665fc8.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/enterprise-center-suite-02_99958c7c.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/enterprise-center-suite-03_c4a9df4b.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/ckc-shop-overview_7745b818.webp</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/ckc-shop-cnc_55063989.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ckcwoodworks.com/media/ckc-shop-production_0345d4ba.webp</image:loc></image:image>
+  </url>
   <url><loc>https://ckcwoodworks.com/careers</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://ckcwoodworks.com/contact</loc><lastmod>2026-10-19</lastmod></url>
 </urlset>

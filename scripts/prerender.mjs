@@ -6,7 +6,7 @@ import { createServer } from "vite";
 // the same content even before JavaScript runs.
 const server = await createServer({ server: { middlewareMode: true }, appType: "custom" });
 try {
-  const { render, renderSeoHead, seoPages, SITE_ORIGIN } = await server.ssrLoadModule("/src/entry-server.tsx");
+  const { render, renderSeoHead, seoPages, SITE_ORIGIN, galleryImages } = await server.ssrLoadModule("/src/entry-server.tsx");
   const template = await readFile(resolve("dist/index.html"), "utf8");
   const seoMarker = /<!--seo-start-->[\s\S]*?<!--seo-end-->/;
   if (!seoMarker.test(template) || !template.includes('<div id="root"></div>')) {
@@ -38,8 +38,18 @@ try {
     await writeFile(destination, html);
   }
 
-  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + seoPages.map((page) => `  <url><loc>${SITE_ORIGIN}${page.path}</loc><lastmod>${page.lastModified}</lastmod></url>`).join("\n")
+  // Use original project photos, including collections opened by interaction.
+  // Keep every collection under the canonical gallery, without filter URLs.
+  const galleryPhotos = [...new Set(galleryImages.map(({ src }) => {
+    const url = new URL(src, SITE_ORIGIN);
+    if (url.origin !== SITE_ORIGIN || url.search || url.hash) throw new Error("Invalid gallery URL: " + src);
+    return url.href.replaceAll("&", "&amp;");
+  }))].map((src) => "    <image:image><image:loc>" + src + "</image:loc></image:image>");
+  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+    + seoPages.map((page) => {
+      const images = page.path === "/gallery" ? "\n" + galleryPhotos.join("\n") + "\n  " : "";
+      return `  <url><loc>${SITE_ORIGIN}${page.path}</loc><lastmod>${page.lastModified}</lastmod>${images}</url>`;
+    }).join("\n")
     + "\n</urlset>\n";
   await writeFile(resolve("dist/sitemap.xml"), sitemap);
   const pageLink = (page) => `- [${page.name}](${SITE_ORIGIN}${page.path}): ${page.description}`;

@@ -34,7 +34,7 @@ type PageMetadata = {
 export const seoPages: PageMetadata[] = [
   {
     path: "/",
-    lastModified: "2026-10-19",
+    lastModified: "2026-12-14",
     name: "Home",
     title: "St. Louis Commercial Millwork & Cabinetry | CKC Woodworks",
     description: "CKC Woodworks builds commercial millwork, custom cabinetry, casework, and fixtures in St. Louis, with more than 40 years of commercial experience.",
@@ -187,6 +187,14 @@ export function structuredData(page: PageMetadata) {
     "@id": businessId,
     name: "CKC Woodworks",
     url: `${SITE_ORIGIN}/`,
+    ...(page.path === "/" && {
+      subOrganization: {
+        "@type": "Organization",
+        "@id": "https://mouldingstl.com/#business",
+        name: "Moulding Saint Louis",
+        url: "https://mouldingstl.com/",
+      },
+    }),
     logo: absoluteUrl("/media/ckc-horizontal-primary-aged-copper-transparent_1567f15b.svg"),
     image: imageObject(seoPages[0]),
     description: "Commercial millwork, cabinetry, and custom fabrication for spaces that have to work.",

@@ -32,6 +32,30 @@ test("every sitemap page serves unique, indexable metadata and prerendered conte
   assert.equal(descriptions.size, seoPages.length);
 });
 
+test("the canonical gallery lists each original public project image once", async () => {
+  const { galleryImages } = await server.ssrLoadModule("/src/entry-server.tsx");
+  const sitemap = await readFile("dist/sitemap.xml", "utf8");
+  assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  const pages = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].filter(([entry]) => entry.includes("<image:loc>"));
+  assert.equal(pages.length, 1);
+  assert.ok(pages[0][0].includes("<loc>" + SITE_ORIGIN + "/gallery</loc>"));
+  const images = [...pages[0][0].matchAll(/<image:loc>(.+?)<\/image:loc>/g)].map(([, src]) => src.replaceAll("&amp;", "&"));
+  assert.ok(images.length > 0);
+  assert.deepEqual(images, [...new Set(galleryImages.map(({ src }) => new URL(src, SITE_ORIGIN).href))]);
+  for (const image of images) {
+    const url = new URL(image);
+    assert.equal(url.origin, SITE_ORIGIN);
+    assert.ok((await stat("dist" + decodeURIComponent(url.pathname))).size > 0, image);
+  }
+});
+
+test("the homepage connects the residential division to its existing business identity", async () => {
+  const html = await readPage("/");
+  const company = graph(html).find((node) => node["@id"] === SITE_ORIGIN + "/#business");
+  assert.equal(company.subOrganization["@id"], "https://mouldingstl.com/#business");
+  assert.ok(html.includes('href="' + company.subOrganization.url + '"'));
+});
+
 test("social images exist, stay below 1 MB, and agree with page and service structured data", async () => {
   for (const page of seoPages) {
     const html = await readPage(page.path);
