@@ -188,6 +188,8 @@ export function structuredData(page: PageMetadata) {
     name: "CKC Woodworks",
     url: `${SITE_ORIGIN}/`,
     ...(page.path === "/" && {
+      // Identify CKC's own place card separately from its residential brand.
+      sameAs: ["https://maps.apple.com/place?place-id=I89DC8E7C3158F803"],
       subOrganization: {
         "@type": "Organization",
         "@id": "https://mouldingstl.com/#business",

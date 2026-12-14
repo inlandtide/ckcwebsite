@@ -22,6 +22,14 @@ Run `pnpm test:seo` after building to check crawlable HTML, sitemap coverage, ca
 
 Run `pnpm test` for contact delivery and bot-verification regression tests. `pnpm check` includes the browser code and API handler.
 
+### IndexNow notifications
+
+When a public page changes materially, update its date in `src/lib/seo.ts` and the matching entry in `public/sitemap.xml`. For a new top-level route, review the public route list in `scripts/indexnow.mjs`. Keep form endpoints, campaign pages and internal tools out.
+
+On relevant pushes to `main`, the read-only GitHub Actions workflow compares dates with the pre-push commit. It waits for the public verification file and changed sitemap dates on ckcwoodworks.com, checks for an indexable, canonical response, then tells IndexNow about only those URLs. This runs separately from Vercel. The public verification file is not a Bing Webmaster Tools credential.
+
+Run `node --test scripts/test-indexnow.mjs` offline. Run `node scripts/indexnow.mjs` to check the live site without submitting. For a second meaningful edit on the same day, use `node scripts/indexnow.mjs --send /contact` after verifying the release, replacing `/contact` with the updated path. HTTP 202 means key validation is pending. Submission does not ensure indexing.
+
 ## Navigation and gallery collections
 
 The entire Services button opens its submenu on desktop and mobile; All Services opens the overview. Homepage cards use collection-specific gallery URLs. Gallery selection follows the query string, including direct visits and browser Back/Forward navigation. Retail Fixtures replaces Luxury Suites on the homepage, and Interiors opens Education.

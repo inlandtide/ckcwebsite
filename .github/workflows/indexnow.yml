@@ -1,0 +1,29 @@
+name: Check production and notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/lib/seo.ts"
+      - "public/sitemap.xml"
+      - "scripts/indexnow.mjs"
+      - ".github/workflows/indexnow.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.repository == 'inlandtide/ckcwebsite' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test public URL checks
+        run: node --test scripts/test-indexnow.mjs
+      - name: Wait for live sitemap dates, then send only new or updated pages
+        env:
+          PREVIOUS_SHA: ${{ github.event.before }}
+        run: node scripts/indexnow.mjs --release

@@ -52,6 +52,7 @@ test("the canonical gallery lists each original public project image once", asyn
 test("the homepage connects the residential division to its existing business identity", async () => {
   const html = await readPage("/");
   const company = graph(html).find((node) => node["@id"] === SITE_ORIGIN + "/#business");
+  assert.deepEqual(company.sameAs, ["https://maps.apple.com/place?place-id=I89DC8E7C3158F803"]);
   assert.equal(company.subOrganization["@id"], "https://mouldingstl.com/#business");
   assert.ok(html.includes('href="' + company.subOrganization.url + '"'));
 });
